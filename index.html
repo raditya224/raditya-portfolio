@@ -129,12 +129,61 @@
   .proj-link:hover{color:var(--blue2)}
 
   /* CERTS */
-  .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-  .cert{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:16px;align-items:center;transition:.3s}
-  .cert:hover{border-color:#2f9be066}
-  .cert-ic{flex-shrink:0;width:46px;height:46px;border-radius:12px;background:#00629b26;color:var(--blue2);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
-  .cert b{display:block;font-size:.98rem}
-  .cert span{color:var(--muted);font-size:.84rem}
+  .cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.cert {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  transition: .3s;
+}
+
+.cert:hover {
+  border-color: #2f9be066;
+}
+
+/* Tambahan khusus saat .cert dirender sebagai tag <a> (punya link) */
+a.cert {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.cert:hover {
+  border-color: var(--blue2);
+  transform: translateY(-3px);
+}
+
+.cert-ic {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #00629b26;
+  color: var(--blue2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.cert b {
+  display: block;
+  font-size: .98rem;
+}
+
+.cert span {
+  color: var(--muted);
+  font-size: .84rem;
+}
 
   /* CONTACT */
   .cta{background:linear-gradient(135deg,#00629b,#003a5c 60%,#000);border-radius:28px;padding:64px 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
@@ -273,10 +322,10 @@ const DATA = {
 
   // Angka statistik di bawah hero
   statistik: [
-    { angka: 10, akhiran: "+", label: "Projects Completed" },
-    { angka: 5,  akhiran: "",  label: "Certifications" },
+    { angka: 3, akhiran: "", label: "Projects Completed" },
+    { angka: 2,  akhiran: "",  label: "Certifications" },
     { angka: 3,  akhiran: "",  label: "Organizations" },
-    { angka: 2,  akhiran: "+", label: "Years of Experience" }
+    { angka: 1,  akhiran: "+", label: "Years of Experience" }
   ],
 
   // ikon: pakai emoji apa saja
@@ -327,10 +376,19 @@ const DATA = {
 ],
 
   sertifikat: [
-    { nama: "CCNA: Introduction to Networks", penerbit: "Cisco Networking Academy", tahun: "2024" },
-    { nama: "MikroTik Certified Network Associate", penerbit: "MikroTik", tahun: "2024" },
-    { nama: "Linux Essentials", penerbit: "Linux Professional Institute", tahun: "2023" }
-  ],
+  {
+    nama: "Google Cybersecurity",
+    penerbit: "Coursera",
+    tahun: "2026",
+    link: "https://coursera.org/share/7ffaaa0283c8787b0d77cba4371cb705"
+  },
+  {
+  nama: "Presenter — CENIM 2026",
+  penerbit: "IEEE / CENIM",
+  tahun: "2026",
+  link: "https://drive.google.com/file/d/1A82FmQZnP878Uhq0b9JASybz40VAwrcd/view?usp=sharing"
+  }
+],
 
   kontak: {
     email: "radityarizkiadiputra@student.telkomuniversity.ac.id",
@@ -407,8 +465,20 @@ $("projList").innerHTML = DATA.projects.map(p => `
   </div>`).join("");
 
 // Sertifikat
-$("certList").innerHTML = DATA.sertifikat.map(c => `
-  <div class="cert reveal"><div class="cert-ic">🏅</div><div><b>${esc(c.nama)}</b><span>${esc(c.penerbit)} · ${esc(c.tahun)}</span></div></div>`).join("");
+$("certList").innerHTML = DATA.sertifikat.map(c => {
+  const tag = c.link ? `a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer"` : 'div';
+  const closeTag = c.link ? 'a' : 'div';
+  
+  return `
+    <${tag} class="cert reveal">
+      <div class="cert-ic">🏅</div>
+      <div>
+        <b>${esc(c.nama)}</b>
+        <span>${esc(c.penerbit)} · ${esc(c.tahun)}</span>
+      </div>
+    </${closeTag}>
+  `;
+}).join("");
 
 // Kontak
 $("ctaText").textContent = `I am open to ${DATA.openTo.toLowerCase()}, project collaborations, or discussions around networking and technology.`;
